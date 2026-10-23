@@ -78,6 +78,12 @@ def build_user_message(question: dict, model_answer: str) -> str:
     facts = question.get("verification_facts")
     if facts:
         msg += f"\n\nVERIFICATION FACTS (computed from the database, authoritative):\n{facts}"
+    # The rows of a COMPLETE result (judge prompt v0.4.4+, experiment judge-complete):
+    # the judge then sees every row the model saw. Optional: absent, the message is the
+    # one of every earlier prompt, byte for byte.
+    rows = question.get("result_rows")
+    if rows:
+        msg += f"\n\nRESULT ROWS (the complete result: exactly the rows the model received):\n{rows}"
     return msg + f"\n\nMODEL ANSWER:\n{model_answer}\n"
 
 
@@ -332,6 +338,8 @@ def main() -> int:
                     help="openrouter: pin this endpoint tag, no fallback (e.g. deepinfra/fp8)")
     ap.add_argument("--reasoning", choices=["on", "off"], default=None,
                     help="openrouter: force reasoning on or off (default: provider's default)")
+    ap.add_argument("--max-usd", type=float, default=0,
+                    help="stop as soon as the cost charged so far reaches this amount (0: no cap)")
     args = ap.parse_args()
     global PROMPT_OVERRIDE, OR_SEED, OR_PROVIDER, OR_REASONING
     if getattr(args, "prompt", None):
@@ -413,6 +421,9 @@ def main() -> int:
         if qid in done_ids:
             print(f"[{i}/{len(answers)}] {qid}: skipped (already done)")
             continue
+        if args.max_usd and total_cost >= args.max_usd:
+            print(f"cost cap reached: {total_cost:.4f} USD of {args.max_usd:.2f} -- stopped before {qid}")
+            break
         q = dataset.get(qid)
         if not q:
             print(f"[{i}/{len(answers)}] {qid}: NOT IN DATASET — skipped", file=sys.stderr)

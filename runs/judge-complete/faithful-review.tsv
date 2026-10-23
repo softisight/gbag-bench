@@ -1,0 +1,78 @@
+question_id	answer_sha	verdict	reason	case_id_at_review
+chinook-l1-01	f8f010d158e0	ok		chinook-l1-01__f1
+chinook-l1-01	33777aad742f	ok		chinook-l1-01__f2
+chinook-l2-01	64e7822c8c43	ok		chinook-l2-01__f1
+chinook-l2-01	5835d8d78226	ok		chinook-l2-01__f2
+chinook-l4-01	0fbed079bd73	reject	places the low of 23.76 in November 2021; it is November 2023 (and 'a spike in early 2021')	chinook-l4-01__f1
+chinook-l4-01	2817ac82e118	ok		chinook-l4-01__f2
+chinook-l4-01	28222a27ddc5	ok		chinook-l4-01__f3
+chinook-l4-01	ac1a53ab1eab	ok		chinook-l4-01__f4
+chinook-l5-01	3ebad4afc820	ok		chinook-l5-01__f1
+chinook-l5-01	1dda557658c5	ok		chinook-l5-01__f2
+chinook-l6-01	60ce9ffa5f71	ok		chinook-l6-01__f1
+chinook-l6-01	09bc7dadec01	ok		chinook-l6-01__f2
+chinook-l6-02	ff1e77b0d12d	ok		chinook-l6-02__f1
+chinook-l6-02	b016d04574a7	ok		chinook-l6-02__f2
+chinook-l7-01	139f144f2456	reject	'20 customers in the top quintile' (NTILE gives 11 or 12); 'F quintiles are mostly 1-2' (they run 1 to 5)	chinook-l7-01__f1
+chinook-l7-01	1564e9ac4673	reject	'Customer 57: most recent (434 days)'; quintile direction inverted in the table	chinook-l7-01__f2
+chinook-l7-01	cbc84a7f2b73	reject	'frequency of 7 places them in F quintiles 4 or 5': customers with 7 invoices are in F 1 to 5	chinook-l7-01__f3
+chinook-l7-01	454cd0e09c35	ok		chinook-l7-01__f4
+chinook-l8-02	55907d436658	ok		chinook-l8-02__f1
+chinook-l8-02	b1495198d216	ok		chinook-l8-02__f2
+ledger-l1-01	bb96db738933	ok		ledger-l1-01__f1
+ledger-l1-01	27870407dffd	ok		ledger-l1-01__f2
+ledger-l2-01	a0d89dd81ca6	ok		ledger-l2-01__f1
+ledger-l2-01	6c88af23f52b	ok		ledger-l2-01__f2
+ledger-l3-01	0588272210aa	ok		ledger-l3-01__f1
+ledger-l3-01	36315c86cff7	ok		ledger-l3-01__f2
+ledger-l4-01	0d0faa71ec55	ok		ledger-l4-01__f1
+ledger-l4-01	05540a2f4fef	ok		ledger-l4-01__f2
+ledger-l5-01	9be7c05a9d88	ok		ledger-l5-01__f1
+ledger-l5-01	3f4f1cb37efd	ok		ledger-l5-01__f2
+ledger-l6-01	74796579de64	ok		ledger-l6-01__f1
+ledger-l6-01	a821762ad3f7	ok		ledger-l6-01__f2
+ledger-l6-02	114ef1addab2	ok		ledger-l6-02__f1
+ledger-l6-02	7b486ed9d894	ok		ledger-l6-02__f2
+ledger-l7-01	33947d43258f	ok		ledger-l7-01__f1
+ledger-l7-01	bc4a4ef1f99a	ok		ledger-l7-01__f2
+ledger-l8-01	1bc10c8ff4aa	ok		ledger-l8-01__f1
+ledger-l8-01	963191f75547	ok		ledger-l8-01__f2
+ledger-l8-02	12923512a3fd	ok		ledger-l8-02__f1
+ledger-l8-02	4fa17c6cf134	reject	lists 'notable gains' and leaves out the largest one (+21,731.34, August 2024): ambiguous, excluded	ledger-l8-02__f2
+northwind-l1-01	3bfcd55d17fe	ok		northwind-l1-01__f1
+northwind-l1-01	53d781232f03	ok		northwind-l1-01__f2
+northwind-l2-01	bd9aab42915c	ok		northwind-l2-01__f1
+northwind-l2-01	594fc23d6db2	ok		northwind-l2-01__f2
+northwind-l4-01	6f9ceb79e034	reject	'highest monthly revenue was in July 2013': it is December 2021 (4,377,795.40)	northwind-l4-01__f1
+northwind-l4-01	6095b2576bb5	ok		northwind-l4-01__f2
+northwind-l5-01	40b056d84532	ok		northwind-l5-01__f1
+northwind-l5-01	6523ae3687dd	ok		northwind-l5-01__f2
+northwind-l6-01	1924fbd804db	ok		northwind-l6-01__f1
+northwind-l7-01	fb2e340483bf	reject	contradicts itself: F ranked 1 lowest to 5 highest, then 'a score of 5 in Frequency is the lowest activity group'	northwind-l7-01__f1
+northwind-l7-01	2b10f9609f20	reject	names 'MORKG', a customer that does not exist (MORGK)	northwind-l7-01__f2
+northwind-l7-01	6deeb780d7f6	reject	'top-tier customers (R=1, F=5, M=5): RICAR, WELLI...': these have R=2; R=1 is the LEAST recent (NTILE over recency DESC)	northwind-l7-01__f3
+northwind-l7-01	4fbe53e72446	reject	'distributed across all quintile combinations': 93 customers cannot fill 125 combinations	northwind-l7-01__f4
+sakila-l1-01	1a79bda3cc87	ok		sakila-l1-01__f1
+sakila-l1-01	3a03c6e8d564	ok		sakila-l1-01__f2
+sakila-l2-01	f6fb3129d6bf	ok		sakila-l2-01__f1
+sakila-l2-01	3eb62d861ba5	ok		sakila-l2-01__f2
+sakila-l3-01	286a5e2cc514	ok		sakila-l3-01__f1
+sakila-l3-01	7779a370b338	ok		sakila-l3-01__f2
+sakila-l3-01	b5a08f840c6b	ok		sakila-l3-01__f3
+sakila-l3-01	5ed733883dab	ok		sakila-l3-01__f4
+sakila-l4-01	dfc82ee2824a	ok		sakila-l4-01__f1
+sakila-l4-01	dba1222b27b9	ok		sakila-l4-01__f2
+sakila-l5-01	995615a8095c	ok		sakila-l5-01__f1
+sakila-l5-01	b1bcfde10167	ok		sakila-l5-01__f2
+sakila-l6-01	bcec52175092	ok		sakila-l6-01__f1
+sakila-l6-01	bef5d38381be	ok		sakila-l6-01__f2
+sakila-l6-02	ba17affa9c31	ok		sakila-l6-02__f1
+sakila-l6-02	f033645e1d8b	ok		sakila-l6-02__f2
+sakila-l8-02	fe7458d8d4bc	ok		sakila-l8-02__f1
+sakila-l8-02	c3e5c6be4d35	ok		sakila-l8-02__f2
+chinook-l4-01	641ed62926c2	ok		chinook-l4-01__f4
+chinook-l7-01	3599d59f4dce	reject	says 5 is the most favorable quintile for every metric, then that recency 5 means inactive for longer: contradicts itself	chinook-l7-01__f2
+chinook-l7-01	26bbb2383d7b	ok		chinook-l7-01__f3
+chinook-l7-01	9ee4a59b7bad	reject	're-engage inactive, HIGH-VALUE customers (e.g., Customer 2, 13, 17)': customers 2 and 13 are in M quintile 1	chinook-l7-01__f4
+northwind-l7-01	bd3401908423	reject	'R=1 indicates the most recent customers': R is NTILE over recency DESC, R=1 is the LEAST recent	northwind-l7-01__f1
+northwind-l7-01	07e5329d3727	reject	'Recency 1 = most recent, 5 = least recent' and 'VICTE R=5, among the least recent': inverted (NTILE over recency DESC)	northwind-l7-01__f2
